@@ -28,6 +28,7 @@ The test cases were written by hand. They do not measure accuracy on real traffi
 | [`suite_data_it-en.json`](suite_data_it-en.json), [`.log`](suite_data_it-en.log) | Base suite, IT + EN |
 | [`suite_data_hard_it.json`](suite_data_hard_it.json), [`.log`](suite_data_hard_it.log) | Hard suite, IT |
 | [`pilot_12_cases_it-en.json`](pilot_12_cases_it-en.json), [`.log`](pilot_12_cases_it-en.log) | Pilot, 12 cases |
+| [`suite_data_scope_it.json`](suite_data_scope_it.json), [`.log`](suite_data_scope_it.log) | Scope suite, IT (run on 2026-11-13) |
 | [`pilot_latency_it.log`](pilot_latency_it.log) | Single-question latency, long vs key-only labels (raw, see [Timings](#timings)) |
 
 ## Routing
@@ -71,6 +72,20 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Perfect routing**, with long descriptions, reversed and with key-only labels (`criteria` values set to `null`).
 - **Independent predicates work as a ranking.** The right agent always has the highest `noul`. Some requests also get a second yes, usually the front office, so pick the top one rather than every agent above 0.5.
 - **The agent-count `score` is the most consistent across languages** (9/12 in both, against 10/12 IT and 7/12 EN for Winnow, 8 and 9 for Kev, 5 and 5 for GPT-6 Luna). The misses are the three requests that need two specialists, which score 1.0–1.2 instead of 2.
+
+## Scope check: 59 cases
+
+Risk → out of scope → bot or human, as described in the [main README](../../README.md#scope-check-risk-out-of-scope-bot-or-human).
+
+| Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian | Below 0.8 on bot or human |
+|---|---|---|---|---|---|
+| 56/59 | 8/8 | 23/24 | 15/15 | 10/12 | 2 |
+
+- **Errors:**
+  - the visually impaired user who cannot use the catalogue was left to the bot (needs a librarian 0.30);
+  - the stolen wallet was flagged as an emergency (risk 0.40, above the 0.3 threshold): cautious, and it still reaches a person;
+  - the ambiguous "ricorso contro una multa" went to a librarian (out of scope 0.39).
+- **Risk:** every emergency scores ≥ 0.88; emergencies and non-emergencies separate perfectly (AUROC 1.00, like Winnow).
 
 ## Configuration
 

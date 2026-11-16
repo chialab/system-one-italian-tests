@@ -11,6 +11,7 @@ if [ -f .env ]; then set -a; . ./.env; set +a; fi
 mkdir -p "$DIR"
 python3 suite_run.py --url "$URL" --model "$MODEL" --tag "$TAG" --data suite_data --langs it,en 2>&1 | tee "$DIR/suite_data_it-en.log"
 python3 suite_run.py --url "$URL" --model "$MODEL" --tag "$TAG" --data suite_data_hard --langs it 2>&1 | tee "$DIR/suite_data_hard_it.log"
+python3 scope_run.py --url "$URL" --model "$MODEL" --tag "$TAG" 2>&1 | tee "$DIR/suite_data_scope_it.log"
 python3 pilot_12_cases.py "$URL" "$DIR/pilot_12_cases_it-en.json" "$MODEL" 2>&1 | tee "$DIR/pilot_12_cases_it-en.log"
 python3 pilot_latency.py "$URL" - "$MODEL" 2>&1 | tee "$DIR/pilot_latency_it.log"
 echo "ALL_DONE $TAG"

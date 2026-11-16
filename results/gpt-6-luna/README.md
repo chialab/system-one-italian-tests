@@ -28,6 +28,7 @@ The test cases were written by hand. They do not measure accuracy on real traffi
 | [`suite_data_it-en.json`](suite_data_it-en.json), [`.log`](suite_data_it-en.log) | Base suite, IT + EN |
 | [`suite_data_hard_it.json`](suite_data_hard_it.json), [`.log`](suite_data_hard_it.log) | Hard suite, IT |
 | [`pilot_12_cases_it-en.json`](pilot_12_cases_it-en.json), [`.log`](pilot_12_cases_it-en.log) | Pilot, 12 cases |
+| [`suite_data_scope_it.json`](suite_data_scope_it.json), [`.log`](suite_data_scope_it.log) | Scope suite, IT (run on 2026-11-13) |
 | [`pilot_latency_it.log`](pilot_latency_it.log) | Single-question latency, long vs key-only labels (raw, see [Timings](#timings)) |
 
 ## Routing
@@ -79,6 +80,17 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Routing with `choice` is perfect**, even with key-only labels and no descriptions.
 - **Independent predicates are too generous.** Asked "should the request go to agent X?" for each of the 5 agents, it often says yes to several of them. "A che ora siete aperti domani?" got 0.98 for the translator and 0.95 for the front office. Use a `choice` to route.
 - **The agent-count `score` underestimates.** Most requests score below 0.5 ("the front office is enough"), even those that need two specialists.
+
+## Scope check: 59 cases
+
+Risk → out of scope → bot or human, as described in the [main README](../../README.md#scope-check-risk-out-of-scope-bot-or-human).
+
+| Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian | Below 0.8 on bot or human |
+|---|---|---|---|---|---|
+| 59/59 | 8/8 | 24/24 | 15/15 | 12/12 | 0 |
+
+- **No errors.** Every emergency scores ≥ 0.87 on risk. The only non-emergencies above the 0.3 threshold are the two medical questions (fever and antibiotics 0.90, ibuprofen dose for a child 0.91), which are accepted as emergencies.
+- **It was the most sensitive to the wording.** With the first wording ("library services") it refused 6 legitimate requests and sent course and event questions to a librarian (48/59). It went to 59/59 once the bot's capabilities were spelled out.
 
 ## Configuration
 

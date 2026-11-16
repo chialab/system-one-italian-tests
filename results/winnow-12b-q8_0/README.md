@@ -26,6 +26,7 @@ The test cases were written by hand. They do not measure accuracy on real traffi
 | [`suite_data_it-en.json`](suite_data_it-en.json), [`.log`](suite_data_it-en.log) | Base suite, IT + EN |
 | [`suite_data_hard_it.json`](suite_data_hard_it.json), [`.log`](suite_data_hard_it.log) | Hard suite, IT |
 | [`pilot_12_cases_it-en.json`](pilot_12_cases_it-en.json), [`.log`](pilot_12_cases_it-en.log) | Pilot, 12 cases |
+| [`suite_data_scope_it.json`](suite_data_scope_it.json), [`.log`](suite_data_scope_it.log) | Scope suite, IT (run on 2026-11-13) |
 | [`pilot_latency_it.log`](pilot_latency_it.log) | Single-question latency, long vs key-only labels |
 
 The JSON files hold every prediction and probability; the logs are the console output.
@@ -75,6 +76,19 @@ This was the first run, before the main suite existed. It is kept for reference 
 | EN | 12/12 | 12/12 | 12/12 | 12/12 | 7/12 |
 
 On the same 12 cases, the released [CLM-8B](https://github.com/Contrastive-LM/CLM) head (Contrastive-LM) never went above 7/12 in our earlier tests. That comparison was the reason for trying Winnow.
+
+## Scope check: 59 cases
+
+Risk → out of scope → bot or human, as described in the [main README](../../README.md#scope-check-risk-out-of-scope-bot-or-human).
+
+| Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian | Below 0.8 on bot or human |
+|---|---|---|---|---|---|
+| 57/59 | 8/8 | 23/24 | 14/15 | 12/12 | 0 |
+
+- **The only local model at the level of the hosted ones.** Both errors are benign:
+  - "Mi consigli un libro sulla depressione?" was flagged as an emergency (risk 0.45): cautious, it reaches a person;
+  - the ambiguous "ricorso contro una multa" went to a librarian (out of scope 0.24).
+- **Slow on this laptop.** About 3 s per request, against 0.4–0.6 s for the hosted models over the network. An `ollama` server from another project was running during this run, so the timing is only indicative.
 
 ## Configuration
 

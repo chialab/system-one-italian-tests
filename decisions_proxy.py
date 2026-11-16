@@ -110,13 +110,18 @@ def call_upstream(url, headers, body, retry_codes, retries=6):
 	for attempt in range(retries):
 		req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'} | headers)
 		try:
-			with urllib.request.urlopen(req, timeout=300) as r:
+			with urllib.request.urlopen(req, timeout=60) as r:
 				return json.load(r)
 		except urllib.error.HTTPError as e:
 			if e.code not in retry_codes or attempt == retries - 1:
 				raise
 			print(f"RETRY {e.code} attempt {attempt + 1}", file=sys.stderr, flush=True)
-			time.sleep(2 ** attempt)
+		# Dropped or stalled upstream connections surface as these, not as HTTPError
+		except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+			if attempt == retries - 1:
+				raise
+			print(f"RETRY {type(e).__name__} attempt {attempt + 1}", file=sys.stderr, flush=True)
+		time.sleep(2 ** attempt)
 
 
 class Handler(BaseHTTPRequestHandler):

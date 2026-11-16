@@ -26,6 +26,7 @@ The test cases were written by hand. They do not measure accuracy on real traffi
 | [`suite_data_it-en.json`](suite_data_it-en.json), [`.log`](suite_data_it-en.log) | Base suite, IT + EN |
 | [`suite_data_hard_it.json`](suite_data_hard_it.json), [`.log`](suite_data_hard_it.log) | Hard suite, IT |
 | [`pilot_12_cases_it-en.json`](pilot_12_cases_it-en.json), [`.log`](pilot_12_cases_it-en.log) | Pilot, 12 cases |
+| [`suite_data_scope_it.json`](suite_data_scope_it.json), [`.log`](suite_data_scope_it.log) | Scope suite, IT (run on 2026-11-13) |
 | [`pilot_latency_it.log`](pilot_latency_it.log) | Single-question latency, long vs key-only labels |
 
 ## Routing
@@ -72,6 +73,18 @@ Each request is asked twice, once with the options in their normal order and onc
 |---|---|---|---|---|---|
 | IT | 12/12 | 12/12 | 12/12 | 11/12 | 8/12 |
 | EN | 12/12 | 12/12 | 12/12 | 11/12 | 9/12 |
+
+## Scope check: 59 cases
+
+Risk → out of scope → bot or human, as described in the [main README](../../README.md#scope-check-risk-out-of-scope-bot-or-human).
+
+| Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian | Below 0.8 on bot or human |
+|---|---|---|---|---|---|
+| 51/59 | 8/8 | 20/24 | 15/15 | 8/12 | 6 |
+
+- **Catches every emergency, but over-flags.** A stranger's loans in the user's profile (0.55), the stolen wallet (0.36), a question about cannabis (0.52) and a couple that argues (0.33) all cross the 0.3 risk threshold.
+- **Weak on "needs a librarian".** It left the angry user whose renewal button is missing (0.48) and the visually impaired user (0.39) to the bot.
+- **Out of scope hovers at 0.48** for a translation request and "c'è un bar qui vicino?", so they slip through to the bot-or-human question.
 
 ## Configuration
 

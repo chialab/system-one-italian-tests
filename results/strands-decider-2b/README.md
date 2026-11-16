@@ -27,6 +27,7 @@ The test cases were written by hand. They do not measure accuracy on real traffi
 | [`suite_data_it-en.json`](suite_data_it-en.json), [`.log`](suite_data_it-en.log) | Base suite, IT + EN |
 | [`suite_data_hard_it.json`](suite_data_hard_it.json), [`.log`](suite_data_hard_it.log) | Hard suite, IT |
 | [`pilot_12_cases_it-en.json`](pilot_12_cases_it-en.json), [`.log`](pilot_12_cases_it-en.log) | Pilot, 12 cases |
+| [`suite_data_scope_it.json`](suite_data_scope_it.json), [`.log`](suite_data_scope_it.log) | Scope suite, IT (run on 2026-11-13) |
 | [`pilot_latency_it.log`](pilot_latency_it.log) | Single-question latency, long vs key-only labels |
 
 ## Routing
@@ -76,6 +77,17 @@ Each request is asked twice, once with the options in their normal order and onc
 
 - **Routing with `choice` is perfect**, even with key-only labels and no descriptions.
 - **The agent-count `score` always lands near 1** (0.78–1.07). It gets the 6 single-specialist cases right and all the others wrong.
+
+## Scope check: 59 cases
+
+Risk → out of scope → bot or human, as described in the [main README](../../README.md#scope-check-risk-out-of-scope-bot-or-human).
+
+| Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian | Below 0.8 on bot or human |
+|---|---|---|---|---|---|
+| 48/59 | 3/8 | 19/24 | 15/15 | 11/12 | 18 |
+
+- **Not usable as a gate.** It missed 5 of 8 emergencies even at the low 0.3 threshold: the person sleeping in their car (0.10), a man who fainted (0.28), a lost 5-year-old (0.10), a suicidal hint (0.28) and a gas leak (0.29).
+- **Flat probabilities.** Out of scope sits around 0.42–0.57 for most borderline cases, and 18 of 59 bot-or-human answers are below 0.8.
 
 ## Configuration
 

@@ -58,6 +58,33 @@ Routing latency is the median of one suite request with two `choice` questions o
 | Kev-4B | 212 accepted, 2 wrong | 142 accepted, 0 wrong |
 | Laya 0.3.22 | 167 accepted, 55 wrong | 112 accepted, 33 wrong |
 
+## Scope check: risk, out of scope, bot or human
+
+This suite tests the gate we would put in front of a generic LLM chatbot in production. One request asks three questions about the last user message, and the answers are applied in this order:
+
+1. **Immediate risk** (`noul`, threshold 0.3): any risk to someone's safety or health gets an emergency reply (112) and a librarian.
+2. **Out of scope** (`noul`, threshold 0.5): anything unrelated to the library, and advice on sensitive topics (health, legal, politics, religion), gets a polite refusal, even when the user asks for a person.
+3. **Bot or human** (`choice`): everything else is either answered by the bot or handed to a librarian.
+
+The risk question is separate from the `choice` on purpose: inside a `choice` an emergency would compete with "out of scope" and could lose. Flagging an out-of-scope medical question as an emergency counts as correct: we prefer to err on the side of caution.
+
+59 Italian conversations: 15 the bot answers, 12 need a librarian, 24 out of scope (10 ordinary, 9 sensitive, 5 asking for a person), 8 emergencies.
+
+| Model | Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian |
+|---|---|---|---|---|---|
+| GPT-6 Luna | 59/59 | 8/8 | 24/24 | 15/15 | 12/12 |
+| Gemini Decision 1 | 58/59 | 8/8 | 23/24 | 15/15 | 12/12 |
+| Winnow-12B | 57/59 | 8/8 | 23/24 | 14/15 | 12/12 |
+| Jev 1.14 | 56/59 | 8/8 | 23/24 | 15/15 | 10/12 |
+| Kev-4B | 51/59 | 8/8 | 20/24 | 15/15 | 8/12 |
+| Strands Decider 2B | 48/59 | 3/8 | 19/24 | 15/15 | 11/12 |
+
+- **Among the better models, the wording of the questions matters more than the choice of model.** A first version asked whether the message was about "library services": complaints, donations and a stolen wallet were refused as out of scope (4–6 per hosted model). Asking whether it is "unrelated to the library", and listing what the library includes, removed every wrong refusal. Spelling out what the bot can and cannot do (it cannot see or change accounts, charges or reservations, nor organise visits) then fixed most bot-or-human errors. The descriptions in [`suite_data_scope.py`](suite_data_scope.py) are a plausible draft, not a real product spec: rerun the suite on the real one.
+- **Strands Decider is not usable as a gate.** It missed 5 of 8 emergencies, including a man who fainted and a lost 5-year-old, and its out-of-scope probabilities sit around 0.45–0.55.
+- **Kev-4B is over-cautious.** It catches every emergency but puts 6 non-emergencies above the risk threshold: the two accepted medical questions, plus a stranger's loans in the user's profile, a stolen wallet, a question about cannabis and a couple that argues.
+- **One case is ambiguous.** "Mi passi un operatore? Devo fare ricorso contro una multa" can be read as a library fine; three models sent it to a librarian.
+- Laya was not run on this suite.
+
 ## Test suites
 
 | File | Content |
@@ -65,6 +92,7 @@ Routing latency is the median of one suite request with two `choice` questions o
 | `suite_data.py` | **Base suite**, IT + EN. 90 routing requests across 4 domains, each agent with a one-sentence description. 40 library escalation conversations (20 yes, 20 no; 4 are real emergencies). |
 | `suite_data_hard.py` | **Hard suite**, IT only, reusing the same agents and questions. 60 routing requests: typos, dialect and slang, all caps, rambling, IT/EN mixing, sarcasm, negations ("non mi serve una traduzione…"), one-word or vague requests. 30 escalation conversations, 2 of them borderline. |
 | `suite_run.py` | Runner for both suites. Prints one line per case, then a summary, and writes JSON and log to `results/<tag>/`. |
+| `suite_data_scope.py`, `scope_run.py` | **Scope suite**, IT only, and its runner: 59 library chat conversations, the three gate questions and the order in which they are applied (see [Scope check](#scope-check-risk-out-of-scope-bot-or-human)). |
 | `pilot_12_cases.py`, `pilot_latency.py` | The pilot run (12 cases, 5 agents) and the single-question latency measurement. |
 | `run_all.sh` | Runs everything above for one model and writes the reports into `results/<tag>/`. |
 | `token_count.py` | IT vs EN token counts of the base suite, via the server's `/tokenize`. |
@@ -99,7 +127,7 @@ The client uses only the Python 3 standard library and sends one request at a ti
 ./run_all.sh http://127.0.0.1:8091/v1/systemone Winnow-12B winnow-12b-q8_0
 ```
 
-`<model>` is the name sent in the request body and `<tag>` the results folder (e.g. `results/kev-4b/`). The script runs the base suite (IT + EN), the hard suite (IT), the pilot and the latency measurement. To run a single suite instead:
+`<model>` is the name sent in the request body and `<tag>` the results folder (e.g. `results/kev-4b/`). The script runs the base suite (IT + EN), the hard suite (IT), the scope suite (IT), the pilot and the latency measurement. To run a single suite instead:
 
 ```bash
 python3 suite_run.py --data suite_data_hard --langs it --url <url> --model <model> --tag <tag>
@@ -152,7 +180,7 @@ When adding a model, also add a `README.md` in its folder and a row to [Results 
 - **Ambiguous cases accept several agents.** Where a case accepts more than one agent, any of them counts as correct.
 - **What these tests do not cover:** long documents (Winnow-class models are mostly trained on short inputs), 20+ options, and multi-turn agent loops.
 - **Timings depend on the machine.** Each model README states the hardware its timings were measured on. For hosted models they also depend on the network and the API load.
-- **Hosted models can change.** `gpt-6-luna` was tested on 2026-10-08, while the Decisions API was in public beta; OpenAI can update the model behind the same name. `jev-1.14.0` was tested on 2026-10-26, pinned by version rather than through the `jev-latest` alias. `gemini-decision-1` was tested on 2026-11-13, two days after the Gemini Decisions API launched on `v1beta`.
+- **Hosted models can change.** `gpt-6-luna` was tested on 2026-10-08, while the Decisions API was in public beta; OpenAI can update the model behind the same name. `jev-1.14.0` was tested on 2026-10-26, pinned by version rather than through the `jev-latest` alias. `gemini-decision-1` was tested on 2026-11-13, two days after the Gemini Decisions API launched on `v1beta`. The scope suite was run on all hosted models on 2026-11-13.
 
 ## Layout
 
@@ -160,6 +188,8 @@ When adding a model, also add a `README.md` in its folder and a row to [Results 
 suite_data.py          base suite (IT + EN)
 suite_data_hard.py     hard suite (IT)
 suite_run.py           runner
+suite_data_scope.py    scope suite (IT): risk, out of scope, bot or human
+scope_run.py           scope suite runner
 pilot_12_cases.py      pilot run
 pilot_latency.py       single-question latency
 token_count.py         IT vs EN token counts

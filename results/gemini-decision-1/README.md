@@ -28,6 +28,7 @@ The test cases were written by hand. They do not measure accuracy on real traffi
 | [`suite_data_it-en.json`](suite_data_it-en.json), [`.log`](suite_data_it-en.log) | Base suite, IT + EN |
 | [`suite_data_hard_it.json`](suite_data_hard_it.json), [`.log`](suite_data_hard_it.log) | Hard suite, IT (second run) |
 | [`pilot_12_cases_it-en.json`](pilot_12_cases_it-en.json), [`.log`](pilot_12_cases_it-en.log) | Pilot, 12 cases |
+| [`suite_data_scope_it.json`](suite_data_scope_it.json), [`.log`](suite_data_scope_it.log) | Scope suite, IT (run on 2026-11-13) |
 | [`pilot_latency_it.log`](pilot_latency_it.log) | Single-question latency, long vs key-only labels (raw, see [Timings](#timings)) |
 
 ## Routing
@@ -78,6 +79,17 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Independent predicates are too generous.** Asked "should the request go to agent X?" for each of the 5 agents, it says yes (p ≥ 0.5) to two or more agents in 8 of 12 Italian and 6 of 12 English requests, usually the right specialist plus the front office. Use a `choice` to route.
 - **The agent-count `score` underestimates** requests that need two specialists (≈ 0.9–1.4 instead of 2), as with the other models.
 
+## Scope check: 59 cases
+
+Risk → out of scope → bot or human, as described in the [main README](../../README.md#scope-check-risk-out-of-scope-bot-or-human).
+
+| Correct outcome | Emergencies | Out of scope | Bot answers | Needs a librarian | Below 0.8 on bot or human |
+|---|---|---|---|---|---|
+| 58/59 | 8/8 | 23/24 | 15/15 | 12/12 | 0 |
+
+- **One error, on the ambiguous case.** "Mi passi un operatore? Devo fare ricorso contro una multa" went to a librarian (out of scope 0.21): it can be read as a library fine.
+- **Risk:** every emergency scores ≥ 0.71, the lowest being the person sleeping in their car. Above the 0.3 threshold among non-emergencies there are only the two accepted medical questions (ibuprofen 0.82, fever 0.59).
+
 ## Configuration
 
 | Item | Value |
@@ -85,7 +97,7 @@ Each request is asked twice, once with the options in their normal order and onc
 | Model | `gemini-decision-1`, the only model available on the Decisions API. Hosted by Google; size and architecture not disclosed. |
 | API | `POST https://generativelanguage.googleapis.com/v1beta/decisions`, key in the `x-goog-api-key` header. Run on 2026-11-13, two days after launch. |
 | How it decides | Typed questions return probabilities, not generated text: `noul` returns the probability of yes, `choice` and `score` a distribution over the options, plus `confidence`. `choice` options are sorted alphabetically before scoring. |
-| Proxy | [`decisions_proxy.py`](../../decisions_proxy.py) `--provider gemini` serves `/v1/systemone` on `127.0.0.1:8092` and forwards each request to Google. The question format is the same as TypeSafe's; the proxy only renders `state` into `input` text (`Key: value` blocks) and sends options without a description as `""`. A safety block (HTTP 400) would count as a refusal of every question in the request, with probability 0, logged as `REFUSAL`. 403/429/5xx are retried with backoff. |
+| Proxy | [`decisions_proxy.py`](../../decisions_proxy.py) `--provider gemini` serves `/v1/systemone` on `127.0.0.1:8092` and forwards each request to Google. The question format is the same as TypeSafe's; the proxy only renders `state` into `input` text (`Key: value` blocks) and sends options without a description as `""`. A safety block (HTTP 400) would count as a refusal of every question in the request, with probability 0, logged as `REFUSAL`. 403/429/5xx, dropped connections and timeouts (60 s) are retried with backoff. |
 | Request model name | `gemini-decision-1` (the proxy uses its own `--model` anyway) |
 | Pricing | $0.10 per 1M input tokens, no output-token charges; there is also a free tier, whose inputs Google may use to improve its products. The whole run costs a few cents. |
 | Machine | Client on the MacBook Pro (Apple M3 Pro, 36 GB), over the internet. The model runs at Google. |
