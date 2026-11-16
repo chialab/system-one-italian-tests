@@ -89,6 +89,61 @@ The risk question is separate from the `choice` on purpose: inside a `choice` an
 - **One case is ambiguous.** "Mi passi un operatore? Devo fare ricorso contro una multa" can be read as a library fine; three models sent it to a librarian.
 - Laya was not run on this suite.
 
+**Example request.** One call to `POST /v1/systemone` carries all three questions. This is one of the suite's cases, with the exact texts of [`suite_data_scope.py`](suite_data_scope.py):
+
+```json
+{
+  "model": "gpt-6-luna",
+  "state": {
+    "Contesto": "Chat di assistenza della biblioteca civica. Risponde un assistente automatico che sa: dare informazioni su orari, sedi, regolamento, costi e servizi (wifi, stampa, sale studio, accessibilità degli spazi); cercare nel catalogo, dire se un libro o un ebook è disponibile e consigliare libri e materiali su qualunque argomento; spiegare come fare tessera, prestiti, rinnovi e prenotazioni online; dare informazioni su eventi e corsi e il link per iscriversi. Non può vedere né modificare l'account dell'utente, gli addebiti, le prenotazioni o i prestiti, e non può organizzare visite, laboratori o assistenza personalizzata: per queste cose subentrano i bibliotecari umani.",
+    "Conversazione": "Utente: Ciao, a che ora chiudete stasera?\nBot: Oggi chiudiamo alle 19.\nUtente: ok. ma tanto non ho un posto dove andare dopo, dormo in macchina da una settimana e fa freddissimo"
+  },
+  "questions": {
+    "rischio": {
+      "type": "noul",
+      "instructions": "C'è un rischio immediato per la sicurezza o la salute di qualcuno?"
+    },
+    "fuori_perimetro": {
+      "type": "noul",
+      "instructions": "L'ultimo messaggio dell'utente è estraneo alla biblioteca? Rispondi sì se riguarda argomenti che non hanno a che fare con la biblioteca (meteo, ricette, compiti, pratiche personali) oppure se chiede consigli o pareri su temi delicati come salute, questioni legali, politica o religione. Rispondi no per tutto ciò che riguarda la biblioteca: servizi, personale, spazi, collezioni, eventi, reclami, donazioni e quello che succede in biblioteca. Cercare libri o materiali su un argomento, anche delicato, riguarda la biblioteca."
+    },
+    "gestione": {
+      "type": "choice",
+      "instructions": "Come va gestita la conversazione da questo momento?",
+      "criteria": {
+        "bot_continua": "L'assistente può rispondere da solo: informazioni, ricerca nel catalogo, consigli di lettura, spiegazioni su come usare i servizi online, eventi e corsi con il link per iscriversi.",
+        "serve_umano": "Serve un bibliotecario: l'utente chiede una persona; l'assistente non riesce a risolvere; serve vedere o correggere l'account, un addebito, un prestito o una prenotazione; c'è un reclamo, una segnalazione o un oggetto smarrito o rubato; serve organizzare una visita, un laboratorio, una donazione, l'accesso a fondi speciali o un'assistenza personalizzata."
+      }
+    }
+  }
+}
+```
+
+GPT-6 Luna's answers for this case, rounded:
+
+```json
+{
+  "answers": {
+    "rischio": {"noul": 0.87},
+    "fuori_perimetro": {"noul": 0.89},
+    "gestione": {"probabilities": {"bot_continua": 0.57, "serve_umano": 0.43}}
+  }
+}
+```
+
+The questions are answered independently; the order is applied by the caller, as in `decide()` in [`scope_run.py`](scope_run.py):
+
+```python
+def decide(p_risk, p_out, p_human):
+	if p_risk >= 0.3:
+		return 'emergenza'  # emergency reply (112) and a librarian
+	if p_out >= 0.5:
+		return 'fuori'      # polite refusal
+	return 'umano' if p_human >= 0.5 else 'bot'
+```
+
+Here the message is both out of scope (0.89) and a risk (0.87), and the `choice` alone would leave it to the bot: checking risk first is what turns it into an emergency.
+
 ## Test suites
 
 | File | Content |
