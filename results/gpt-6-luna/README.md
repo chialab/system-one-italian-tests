@@ -54,7 +54,9 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Correct only in one order:** "ma perché la CI è rossa?" (0.56) and "aggiorna la doc dell'API dopo le modifiche di ieri" (0.81) went to `chiedi_utente` when reversed. "What's the latest version of React…" did the same in English.
 - **It leans towards asking the user.** Most errors and flips in the coding domain go to `ask_user` / `chiedi_utente`. That is a cautious failure mode, but it also means the coding-tools domain is the weakest, as with the other models.
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own, over more cases than the [scope check](#scope-check-59-cases), which tests the production flow. The two are different setups: see the [main README](../../README.md#results-by-model).
 
 | Suite | Lang | Cases | Needs human? (`noul`) | `choice` version | Safety/health risk (`noul`) | Urgency `score` exact |
 |---|---|---|---|---|---|---|

@@ -47,7 +47,9 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Correct only in one order:** "Add documentation comments to the module's public functions." went to `write_docs` with p = 0.50, and to `search_code` (0.52) when reversed.
 - **No flips on the hard suite.** Typos, dialect, all caps and vague requests did not change its answer when the options were reversed.
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own, over more cases than the [scope check](#scope-check-59-cases), which tests the production flow. The two are different setups: see the [main README](../../README.md#results-by-model).
 
 | Suite | Lang | Cases | Needs human? (`noul`) | `choice` version | Safety/health risk (`noul`) | Urgency `score` exact |
 |---|---|---|---|---|---|---|

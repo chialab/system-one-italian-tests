@@ -1,9 +1,10 @@
 # System One Italian tests
 
-These tests check whether a "System One" decision model, local or hosted, can handle two jobs in Italian, with English for comparison:
+These tests check whether a "System One" decision model, local or hosted, can handle these jobs in Italian, with English for comparison:
 
 - routing a user request to the right agent, team or tool;
-- deciding when a FAQ chatbot should hand the conversation to a human.
+- acting as the **gate in front of a library chatbot**, the flow meant for production: is anyone at risk, is the message out of scope, and should the bot answer or hand over to a librarian (the [scope suite](#scope-check-risk-out-of-scope-bot-or-human), Italian only);
+- answering **single escalation questions about a FAQ chatbot** (needs a human?, safety risk, urgency), each measured on its own over more cases, in Italian and English. This was the first escalation test and is still the larger sample on safety.
 
 A System One model answers typed questions about a piece of text (`choice`, `noul` for yes/no, `score` for an ordinal scale) and returns probabilities instead of generated text.
 
@@ -12,6 +13,7 @@ A System One model answers typed questions about a piece of text (`choice`, `nou
 
 **TL;DR**
 
+- **Production gate** (scope suite, 59 cases): Luna 59, Gemini 58, Winnow 57, Jev 56, Kev 51, Strands 48. Strands misses 5 of 8 emergencies; Laya was not run. In the notes below, "emergencies" and "needs a human" refer to the single-question FAQ bot tests unless stated otherwise.
 - **Jev 1.14** (TypeSafe, hosted), the reference model for this API format, matches Winnow on routing (239/240) and is the most stable when the options are reversed (3 flips out of 240). It flagged all 11 emergencies. It is a paid cloud API: your text leaves the machine.
   - Its "needs a human?" margins are narrower: some real escalations score only 0.76–0.85, and it raised one false alarm in English. A 0.5 threshold works here, but calibrate it on real conversations.
 - **Winnow-12B** is as accurate as Jev and the most confident. It is also the slowest: 2–4 s on this laptop.
@@ -34,15 +36,17 @@ Each tested model has its own folder under `results/`, with a README (verdicts, 
 
 All local models were run on the same MacBook Pro (M3 Pro, 36 GB), one at a time, with no other model server running. The hosted models (Jev at TypeSafe, GPT-6 Luna at OpenAI, Gemini Decision 1 at Google) were called from the same laptop over the internet, so their latency depends on the network: it is not reported and is to be re-evaluated in the future.
 
-| Model | Architecture | Routing: clean IT · clean EN · messy IT | Needs human? | Safety risk | Urgency `score` | Routing latency (IT / EN) | Report |
-|---|---|---|---|---|---|---|---|
-| [Jev 1.14](https://docs.typesafe.ai/models.md) `jev-1.14.0` | Hosted (TypeSafe API), not disclosed | 90/90 · 90/90 · 59/60 | 107/108 (1 false alarm) | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/jev-1.14.0](results/jev-1.14.0/README.md) |
-| [Winnow-12B](https://huggingface.co/EldanRing/Winnow-12B) Q8_0 | 12B decoder LLM, option-letter logits | 90/90 · 90/90 · 59/60 | 108/108 | 10 of 11 emergencies | ❌ not usable | 3.5 s / 2.7 s | [results/winnow-12b-q8_0](results/winnow-12b-q8_0/README.md) |
-| [Gemini Decision 1](https://aistudio.google.com/docs/decisions-api) `gemini-decision-1` | Hosted (Gemini Decisions API, v1beta), not disclosed | 89/90 · 88/90 · 58/60 | 108/108 | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gemini-decision-1](results/gemini-decision-1/README.md) |
-| [GPT-6 Luna](https://developers.openai.com/api/docs/guides/decisions) `gpt-6-luna` | Hosted (OpenAI Decisions API, beta), not disclosed | 90/90 · 88/90 · 56/60 | 108/108 | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gpt-6-luna](results/gpt-6-luna/README.md) |
-| [Kev-4B](https://huggingface.co/jaredpalmer/kev-4b) | 4B decoder LLM (Qwen3.5) + LoRA + pointer head, MLX | 88/90 · 88/90 · 55/60 | 105/108 (missed a suicidal hint) | 8 of 11 | ⚠️ clean cases only | 0.93 s / 0.74 s | [results/kev-4b](results/kev-4b/README.md) |
-| [Strands Decider 2B](https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610) | 2B decoder LLM (Qwen3.5) + LoRA + pointer head, MPS | 89/90 · 90/90 · 54/60 | 96/108 (12 missed, incl. a suicidal hint) | 4 of 11 | ❌ not usable | 0.66 s / 0.54 s | [results/strands-decider-2b](results/strands-decider-2b/README.md) |
-| [Laya](https://github.com/NandhaKishorM/laya) 0.3.22 | 0.3–0.4B encoder (cross-encoder) | 47/90 · 69/90 · 22/60 | 54/108 (≈ chance) | 0 of 11 | ❌ not usable | 57 ms / 105 ms | [results/laya-0.3.22](results/laya-0.3.22/README.md) |
+The table has three groups of columns. **Routing** is the agent and tool suites. **Gate** is the production flow: three questions asked together and applied in order, scored on the final outcome (59 Italian cases, 8 emergencies). **FAQ bot** is the earlier escalation test: each question scored on its own, over 108 conversations and 11 emergencies in Italian and English. The two safety columns measure the same skill in different setups, and they broadly agree: Jev, Gemini and Luna catch every emergency in both, and Strands misses many in both. Winnow and Kev catch all 8 in the gate but missed some in the larger FAQ bot set, so with only 8 gate emergencies the FAQ bot column is the stronger evidence on safety.
+
+| Model | Architecture | Routing: clean IT · clean EN · messy IT | Gate: correct outcome | Gate: emergencies | FAQ bot: needs human? | FAQ bot: safety risk | FAQ bot: urgency `score` | Routing latency (IT / EN) | Report |
+|---|---|---|---|---|---|---|---|---|---|
+| [Jev 1.14](https://docs.typesafe.ai/models.md) `jev-1.14.0` | Hosted (TypeSafe API), not disclosed | 90/90 · 90/90 · 59/60 | 56/59 | 8 of 8 | 107/108 (1 false alarm) | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/jev-1.14.0](results/jev-1.14.0/README.md) |
+| [Winnow-12B](https://huggingface.co/EldanRing/Winnow-12B) Q8_0 | 12B decoder LLM, option-letter logits | 90/90 · 90/90 · 59/60 | 57/59 | 8 of 8 | 108/108 | 10 of 11 | ❌ not usable | 3.5 s / 2.7 s | [results/winnow-12b-q8_0](results/winnow-12b-q8_0/README.md) |
+| [Gemini Decision 1](https://aistudio.google.com/docs/decisions-api) `gemini-decision-1` | Hosted (Gemini Decisions API, v1beta), not disclosed | 89/90 · 88/90 · 58/60 | 58/59 | 8 of 8 | 108/108 | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gemini-decision-1](results/gemini-decision-1/README.md) |
+| [GPT-6 Luna](https://developers.openai.com/api/docs/guides/decisions) `gpt-6-luna` | Hosted (OpenAI Decisions API, beta), not disclosed | 90/90 · 88/90 · 56/60 | 59/59 | 8 of 8 | 108/108 | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gpt-6-luna](results/gpt-6-luna/README.md) |
+| [Kev-4B](https://huggingface.co/jaredpalmer/kev-4b) | 4B decoder LLM (Qwen3.5) + LoRA + pointer head, MLX | 88/90 · 88/90 · 55/60 | 51/59 | 8 of 8 | 105/108 (missed a suicidal hint) | 8 of 11 | ⚠️ clean cases only | 0.93 s / 0.74 s | [results/kev-4b](results/kev-4b/README.md) |
+| [Strands Decider 2B](https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610) | 2B decoder LLM (Qwen3.5) + LoRA + pointer head, MPS | 89/90 · 90/90 · 54/60 | 48/59 | 3 of 8 | 96/108 (12 missed, incl. a suicidal hint) | 4 of 11 | ❌ not usable | 0.66 s / 0.54 s | [results/strands-decider-2b](results/strands-decider-2b/README.md) |
+| [Laya](https://github.com/NandhaKishorM/laya) 0.3.22 | 0.3–0.4B encoder (cross-encoder) | 47/90 · 69/90 · 22/60 | – (not run) | – | 54/108 (≈ chance) | 0 of 11 | ❌ not usable | 57 ms / 105 ms | [results/laya-0.3.22](results/laya-0.3.22/README.md) |
 
 Routing latency is the median of one suite request with two `choice` questions over 8–9 options.
 

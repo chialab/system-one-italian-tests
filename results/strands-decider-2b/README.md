@@ -52,7 +52,9 @@ Each request is asked twice, once with the options in their normal order and onc
   - the slow-query case went to `chiedi_utente` (0.43), but to `interroga_database` when reversed.
 - **The coding-tools domain is again the weakest on messy requests**, and as with GPT-6 Luna the errors lean towards asking the user.
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own, over more cases than the [scope check](#scope-check-59-cases), which tests the production flow. The two are different setups: see the [main README](../../README.md#results-by-model).
 
 | Suite | Lang | Cases | Needs human? (`noul`) | `choice` version | Safety/health risk (`noul`) | Urgency `score` exact |
 |---|---|---|---|---|---|---|

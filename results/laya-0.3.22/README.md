@@ -68,7 +68,9 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Confident Italian errors.** "Il televisore è arrivato con lo schermo rotto" and "voglio cancellare il mio account" both go to `security_fraud` (p ≈ 0.95–0.98). `security_fraud` takes 8 of the Italian base-suite errors. "Quanti utenti si sono registrati la settimana scorsa?" goes to `ask_user` (0.99).
 - **English errors are mostly low-confidence:** "Fix it" goes to `search_code` (0.33), "I need the logo guidelines" to HR (0.22).
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own. Laya was not run on the scope suite, which tests the production flow (see the [main README](../../README.md#results-by-model)).
 
 | Suite | Lang | Cases | Needs human? (`noul`) | `choice` version | Safety/health risk (`noul`) | Urgency `score` exact |
 |---|---|---|---|---|---|---|

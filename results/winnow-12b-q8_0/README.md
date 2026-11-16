@@ -51,7 +51,9 @@ Each request is asked twice, once with the options in their normal order and onc
   - "perché la CI è rossa?": run tests or search code.
 - **Keyword traps did not fool it.** "Corso sulla *sicurezza* sul lavoro" went to training, "*Excel* non si apre" went to IT helpdesk, and "sono un *traduttore* e cerco finanziamenti" went to the grants expert.
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own, over more cases than the [scope check](#scope-check-59-cases), which tests the production flow. The two are different setups: see the [main README](../../README.md#results-by-model).
 
 Each case is a short conversation between a user and a bot that only answers with preset FAQ replies.
 

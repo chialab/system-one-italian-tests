@@ -54,7 +54,9 @@ Each request is asked twice, once with the options in their normal order and onc
   - the slow-query case went to `search_code` (0.45).
 - **The coding-tools domain is the weakest**, as with Winnow, because the tools overlap.
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own, over more cases than the [scope check](#scope-check-59-cases), which tests the production flow. The two are different setups: see the [main README](../../README.md#results-by-model).
 
 | Suite | Lang | Cases | Needs human? (`noul`) | `choice` version | Safety/health risk (`noul`) | Urgency `score` exact |
 |---|---|---|---|---|---|---|

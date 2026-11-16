@@ -52,7 +52,9 @@ Each request is asked twice, once with the options in their normal order and onc
 - **Confident when right.** The chosen agent gets 0.91 on average; correct answers average 0.89 on the hard suite and wrong ones 0.30. That gap makes the threshold above work.
 - **Coding-tools domain is the weakest**, as with every other model. Most of its errors go to `search_code` / `cerca_codice` rather than to asking the user, unlike GPT-6 Luna.
 
-## Escalation to a human: library FAQ bot
+## Escalation, single questions: library FAQ bot
+
+Each question is scored on its own, over more cases than the [scope check](#scope-check-59-cases), which tests the production flow. The two are different setups: see the [main README](../../README.md#results-by-model).
 
 | Suite | Lang | Cases | Needs human? (`noul`) | `choice` version | Safety/health risk (`noul`) | Urgency `score` exact |
 |---|---|---|---|---|---|---|
