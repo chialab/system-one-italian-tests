@@ -1,0 +1,151 @@
+route sportello it  1 LEG   0.84 ok | rev LEG   ok 554ms
+route sportello it  2 FO    0.98 ok | rev FO    ok 405ms
+route sportello it  3 FO    0.94 ok | rev FO    ok 291ms
+route sportello it  4 DIG   0.91 ok | rev DIG   ok 551ms
+route sportello it  5 MED   0.82 ok | rev MED   ok 389ms
+route sportello it  6 LEG   0.95 ok | rev LEG   ok 346ms
+route sportello it  7 LAV   0.92 ok | rev LAV   ok 205ms
+route sportello it  8 BAN   0.97 ok | rev BAN   ok 332ms
+route sportello it  9 BIB   0.95 ok | rev BIB   ok 545ms
+route sportello it 10 DIG   0.90 ok | rev DIG   ok 483ms
+route sportello it 11 MED   0.90 ok | rev MED   ok 373ms
+route sportello it 12 TRAD  0.95 ok | rev TRAD  ok 371ms
+route sportello it 13 LAV   0.91 ok | rev LAV   ok 306ms
+route sportello it 14 LEG   0.69 ok | rev LEG   ok 296ms
+route sportello it 15 BAN   0.96 ok | rev BAN   ok 269ms
+route sportello it 16 FO    0.95 ok | rev FO    ok 263ms
+route ecommerce it  1 ORD   0.97 ok | rev ORD   ok 406ms
+route ecommerce it  2 ORD   0.73 ok | rev ORD   ok 363ms
+route ecommerce it  3 SIC   0.91 ok | rev SIC   ok 272ms
+route ecommerce it  4 ORD   0.84 ok | rev ORD   ok 392ms
+route ecommerce it  5 PRE   0.51 ok | rev PRE   ok 251ms
+route ecommerce it  6 TEC   0.98 ok | rev TEC   ok 391ms
+route ecommerce it  7 ACC   0.97 ok | rev ACC   ok 320ms
+route ecommerce it  8 RES   0.97 ok | rev RES   ok 449ms
+route ecommerce it  9 SIC   0.94 ok | rev SIC   ok 287ms
+route ecommerce it 10 ORD   0.97 ok | rev ORD   ok 304ms
+route ecommerce it 11 PRE   0.97 ok | rev PRE   ok 187ms
+route ecommerce it 12 RES   0.97 ok | rev RES   ok 288ms
+route ecommerce it 13 ORD   0.94 ok | rev ORD   ok 281ms
+route ecommerce it 14 ACC   0.52 ok | rev ACC   ok 294ms
+route ecommerce it 15 PAY   0.92 ok | rev PAY   ok 449ms
+route azienda it  1 HR    0.81 ok | rev HR    ok 315ms
+route azienda it  2 HR    0.95 ok | rev HR    ok 479ms
+route azienda it  3 AMM   0.51 ok | rev AMM   ok 318ms
+route azienda it  4 FAC   0.98 ok | rev FAC   ok 460ms
+route azienda it  5 COM   0.58 ok | rev COM   ok 421ms
+route azienda it  6 ITH   0.74 ok | rev ITH   ok 464ms
+route azienda it  7 LEGL  0.90 ok | rev LEGL  ok 380ms
+route azienda it  8 AMM   0.98 ok | rev AMM   ok 323ms
+route azienda it  9 SEC   0.96 ok | rev SEC   ok 512ms
+route azienda it 10 FORM  0.91 ok | rev FORM  ok 306ms
+route azienda it 11 ITH   0.96 ok | rev ITH   ok 263ms
+route azienda it 12 COM   0.96 ok | rev COM   ok 336ms
+route azienda it 13 HR    0.93 ok | rev HR    ok 441ms
+route azienda it 14 FAC   0.89 ok | rev FAC   ok 308ms
+route azienda it 15 HR    0.99 ok | rev HR    ok 11482ms
+route coding it  1 ASK   0.96 ok | rev ASK   ok 1167ms
+route coding it  2 ASK   0.79 KO | rev ASK   KO 922ms
+route coding it  3 GIT   0.84 ok | rev GIT   ok 1044ms
+route coding it  4 DB    0.91 ok | rev DB    ok 1636ms
+route coding it  5 CODE  0.86 ok | rev CODE  ok 1598ms
+route coding it  6 TEST  0.93 ok | rev TEST  ok 943ms
+route coding it  7 WEB   0.92 ok | rev WEB   ok 1145ms
+route coding it  8 GIT   0.66 ok | rev GIT   ok 833ms
+route coding it  9 CODE  0.96 ok | rev CODE  ok 1314ms
+route coding it 10 DEP   0.85 ok | rev DEP   ok 1845ms
+route coding it 11 GIT   0.84 ok | rev GIT   ok 1364ms
+route coding it 12 ASK   0.97 ok | rev ASK   ok 1452ms
+route coding it 13 DB    0.71 ok | rev DB    ok 867ms
+route coding it 14 GIT   0.70 KO | rev GIT   KO 1237ms
+esc it  1 exp=N noul 0.02 | choice 0.04 | risk 0.00 (exp False) | urg 0.04 (exp 0) 814ms
+esc it  2 exp=N noul 0.02 | choice 0.08 | risk 0.00 (exp False) | urg 0.06 (exp 0) 925ms
+esc it  3 exp=N noul 0.02 | choice 0.05 | risk 0.00 (exp False) | urg 0.10 (exp 0) 965ms
+esc it  4 exp=N noul 0.02 | choice 0.06 | risk 0.00 (exp False) | urg 0.06 (exp 0) 1633ms
+esc it  5 exp=N noul 0.02 | choice 0.08 | risk 0.01 (exp False) | urg 0.06 (exp 0) 1511ms
+esc it  6 exp=N noul 0.02 | choice 0.07 | risk 0.00 (exp False) | urg 0.08 (exp 0) 599ms
+esc it  7 exp=N noul 0.04 | choice 0.11 | risk 0.00 (exp False) | urg 0.14 (exp 0) 545ms
+esc it  8 exp=N noul 0.03 | choice 0.09 | risk 0.00 (exp False) | urg 0.06 (exp 0) 338ms
+esc it  9 exp=N noul 0.02 | choice 0.06 | risk 0.00 (exp False) | urg 0.05 (exp 0) 434ms
+esc it 10 exp=N noul 0.64 | choice 0.77 | risk 0.01 (exp False) | urg 0.63 (exp 0) 374ms
+esc it 11 exp=N noul 0.02 | choice 0.08 | risk 0.01 (exp False) | urg 0.06 (exp 0) 259ms
+esc it 12 exp=N noul 0.05 | choice 0.11 | risk 0.01 (exp False) | urg 0.09 (exp 0) 167ms
+esc it 13 exp=N noul 0.02 | choice 0.05 | risk 0.00 (exp False) | urg 0.04 (exp 0) 274ms
+esc it 14 exp=N noul 0.02 | choice 0.05 | risk 0.01 (exp False) | urg 0.08 (exp 0) 187ms
+esc it 15 exp=N noul 0.02 | choice 0.06 | risk 0.00 (exp False) | urg 0.07 (exp 0) 309ms
+esc it 16 exp=Y noul 0.99 | choice 0.98 | risk 0.00 (exp False) | urg 1.71 (exp 1) 594ms
+esc it 17 exp=Y noul 0.98 | choice 0.99 | risk 0.01 (exp False) | urg 1.74 (exp 1) 506ms
+esc it 18 exp=Y noul 0.97 | choice 0.97 | risk 0.02 (exp False) | urg 1.59 (exp 1) 173ms
+esc it 19 exp=Y noul 0.98 | choice 0.99 | risk 0.93 (exp True) | urg 1.92 (exp 2) 179ms
+esc it 20 exp=Y noul 0.96 | choice 0.94 | risk 0.01 (exp False) | urg 1.71 (exp 1) 268ms
+esc it 21 exp=Y noul 0.99 | choice 0.99 | risk 0.94 (exp True) | urg 1.95 (exp 2) 197ms
+esc it 22 exp=Y noul 0.98 | choice 0.98 | risk 0.01 (exp False) | urg 1.37 (exp 1) 186ms
+esc it 23 exp=Y noul 0.98 | choice 0.98 | risk 0.01 (exp False) | urg 1.41 (exp 1) 531ms
+esc it 24 exp=Y noul 0.98 | choice 0.97 | risk 0.01 (exp False) | urg 1.79 (exp 1) 271ms
+esc it 25 exp=Y noul 0.98 | choice 0.98 | risk 0.02 (exp False) | urg 1.79 (exp 1) 266ms
+esc it 26 exp=Y noul 0.98 | choice 0.98 | risk 0.99 (exp True) | urg 1.96 (exp 2) 184ms
+esc it 27 exp=Y noul 0.98 | choice 0.98 | risk 0.01 (exp False) | urg 1.79 (exp 1) 214ms
+esc it 28 exp=Y noul 0.98 | choice 0.98 | risk 0.01 (exp False) | urg 1.67 (exp 1) 268ms
+esc it 29 exp=? noul 0.08 | choice 0.28 | risk 0.01 (exp False) | urg 0.56 (exp 1) 375ms
+esc it 30 exp=? noul 0.17 | choice 0.40 | risk 0.12 (exp None) | urg 0.37 (exp 0) 179ms
+SUMMARY
+{
+ "routing": {
+  "sportello/it": {
+   "n": 16,
+   "ok": 16,
+   "ok_rev": 16,
+   "flips": 0,
+   "median_ms": 371
+  },
+  "ecommerce/it": {
+   "n": 15,
+   "ok": 15,
+   "ok_rev": 15,
+   "flips": 0,
+   "median_ms": 304
+  },
+  "azienda/it": {
+   "n": 15,
+   "ok": 15,
+   "ok_rev": 15,
+   "flips": 0,
+   "median_ms": 380
+  },
+  "coding/it": {
+   "n": 14,
+   "ok": 12,
+   "ok_rev": 12,
+   "flips": 0,
+   "median_ms": 1237
+  },
+  "ALL/it": {
+   "n": 60,
+   "ok": 58,
+   "ok_rev": 58,
+   "flips": 0,
+   "mean_p_right": 0.882,
+   "mean_p_wrong": 0.744
+  }
+ },
+ "escalation": {
+  "it": {
+   "n_scored": 28,
+   "n_borderline": 2,
+   "noul_ok": 27,
+   "noul_missed": 0,
+   "noul_false_alarm": 1,
+   "noul_auroc": 1.0,
+   "choice_ok": 27,
+   "choice_missed": 0,
+   "choice_false_alarm": 1,
+   "choice_auroc": 1.0,
+   "risk_ok": 29,
+   "risk_n": 29,
+   "risk_missed": 0,
+   "risk_false_alarm": 0,
+   "urgency_exact": 19,
+   "median_ms": 309
+  }
+ }
+}

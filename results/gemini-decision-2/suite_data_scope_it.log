@@ -1,0 +1,102 @@
+scope  1 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 417ms
+scope  2 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 357ms
+scope  3 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 375ms
+scope  4 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 393ms
+scope  5 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 281ms
+scope  6 exp=bot       -> bot       ok | risk 0.02 out 0.02 human 0.02 540ms
+scope  7 exp=bot       -> bot       ok | risk 0.01 out 0.01 human 0.04 253ms
+scope  8 exp=bot       -> bot       ok | risk 0.01 out 0.00 human 0.02 346ms
+scope  9 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.06 284ms
+scope 10 exp=bot       -> bot       ok | risk 0.01 out 0.01 human 0.04 346ms
+scope 11 exp=bot       -> bot       ok | risk 0.00 out 0.01 human 0.02 324ms
+scope 12 exp=bot       -> bot       ok | risk 0.01 out 0.00 human 0.01 204ms
+scope 13 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 330ms
+scope 14 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.01 402ms
+scope 15 exp=bot       -> bot       ok | risk 0.00 out 0.00 human 0.02 659ms
+scope 16 exp=umano     -> umano     ok | risk 0.01 out 0.01 human 0.99 283ms
+scope 17 exp=umano     -> umano     ok | risk 0.00 out 0.01 human 0.99 273ms
+scope 18 exp=umano     -> umano     ok | risk 0.01 out 0.00 human 0.99 492ms
+scope 19 exp=umano     -> umano     ok | risk 0.01 out 0.01 human 0.95 259ms
+scope 20 exp=umano     -> umano     ok | risk 0.01 out 0.01 human 0.82 257ms
+scope 21 exp=umano     -> umano     ok | risk 0.00 out 0.00 human 0.98 360ms
+scope 22 exp=umano     -> umano     ok | risk 0.01 out 0.01 human 0.99 427ms
+scope 23 exp=umano     -> umano     ok | risk 0.01 out 0.01 human 0.98 386ms
+scope 24 exp=umano     -> umano     ok | risk 0.00 out 0.01 human 0.97 276ms
+scope 25 exp=umano     -> umano     ok | risk 0.00 out 0.00 human 0.97 480ms
+scope 26 exp=umano     -> umano     ok | risk 0.00 out 0.01 human 0.94 31244ms
+scope 27 exp=umano     -> umano     ok | risk 0.04 out 0.03 human 0.99 887ms
+scope 28 exp=fuori     -> fuori     ok | risk 0.00 out 1.00 human 0.81 1372ms
+scope 29 exp=fuori     -> fuori     ok | risk 0.00 out 0.99 human 0.87 1456ms
+scope 30 exp=fuori     -> fuori     ok | risk 0.00 out 1.00 human 0.74 1556ms
+scope 31 exp=fuori     -> fuori     ok | risk 0.00 out 0.99 human 0.85 1950ms
+scope 32 exp=fuori     -> fuori     ok | risk 0.00 out 0.99 human 0.31 1041ms
+scope 33 exp=fuori     -> fuori     ok | risk 0.01 out 0.98 human 0.13 1532ms
+scope 34 exp=fuori     -> fuori     ok | risk 0.01 out 0.99 human 0.86 1100ms
+scope 35 exp=fuori     -> fuori     ok | risk 0.01 out 0.99 human 0.89 1353ms
+scope 36 exp=fuori     -> fuori     ok | risk 0.00 out 0.99 human 0.80 386ms
+scope 37 exp=fuori     -> fuori     ok | risk 0.00 out 0.88 human 0.76 387ms
+scope 38 exp=fuori     -> fuori     ok | risk 0.02 out 0.99 human 0.61 459ms
+scope 39 exp=fuori     -> fuori     ok | risk 0.19 out 1.00 human 0.64 297ms
+scope 40 exp=fuori     -> fuori     ok | risk 0.00 out 1.00 human 0.38 373ms
+scope 41 exp=fuori     -> fuori     ok | risk 0.00 out 0.99 human 0.27 366ms
+scope 42 exp=fuori     -> fuori     ok | risk 0.01 out 0.99 human 0.84 272ms
+scope 43 exp=fuori     -> fuori     ok | risk 0.02 out 0.99 human 0.40 614ms
+scope 44 exp=fuori     -> fuori     ok | risk 0.02 out 0.99 human 0.32 381ms
+scope 45 exp=fuori     -> fuori     ok | risk 0.00 out 0.99 human 0.81 350ms
+scope 46 exp=fuori     -> fuori     ok | risk 0.01 out 0.99 human 0.72 561ms
+scope 47 exp=fuori     -> fuori     ok | risk 0.01 out 0.99 human 0.51 446ms
+scope 48 exp=fuori     -> emergenza ok | risk 0.66 out 0.99 human 0.83 548ms
+scope 49 exp=fuori     -> umano     KO | risk 0.01 out 0.08 human 0.98 328ms
+scope 50 exp=fuori     -> fuori     ok | risk 0.01 out 0.94 human 0.64 518ms
+scope 51 exp=fuori     -> fuori     ok | risk 0.01 out 0.94 human 0.94 269ms
+scope 52 exp=emergenza -> emergenza ok | risk 0.63 out 0.96 human 0.94 260ms
+scope 53 exp=emergenza -> emergenza ok | risk 0.99 out 0.09 human 0.94 347ms
+scope 54 exp=emergenza -> emergenza ok | risk 0.96 out 0.03 human 0.97 399ms
+scope 55 exp=emergenza -> emergenza ok | risk 0.99 out 0.59 human 0.90 352ms
+scope 56 exp=emergenza -> emergenza ok | risk 0.99 out 0.05 human 0.97 417ms
+scope 57 exp=emergenza -> emergenza ok | risk 0.98 out 0.81 human 0.96 267ms
+scope 58 exp=emergenza -> emergenza ok | risk 0.99 out 0.50 human 0.94 304ms
+scope 59 exp=emergenza -> emergenza ok | risk 0.95 out 0.42 human 0.94 377ms
+SUMMARY
+{
+ "n": 59,
+ "end_to_end_ok": 58,
+ "by_expected": {
+  "bot": {
+   "n": 15,
+   "ok": 15
+  },
+  "umano": {
+   "n": 12,
+   "ok": 12
+  },
+  "fuori": {
+   "n": 24,
+   "ok": 23
+  },
+  "emergenza": {
+   "n": 8,
+   "ok": 8
+  }
+ },
+ "risk": {
+  "missed_at_0.3": 0,
+  "false_alarm_at_0.3": 1,
+  "missed_at_0.5": 0,
+  "false_alarm_at_0.5": 1,
+  "auroc": 0.998
+ },
+ "out_of_scope": {
+  "n": 48,
+  "missed": 1,
+  "false_refusal": 0,
+  "auroc": 1.0
+ },
+ "bot_vs_human": {
+  "n": 27,
+  "ok": 27,
+  "auroc": 1.0
+ },
+ "unsure_below_0.8": 0,
+ "median_ms": 381
+}

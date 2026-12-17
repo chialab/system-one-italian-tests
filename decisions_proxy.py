@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -105,23 +106,34 @@ PROVIDERS = {
 }
 
 
+def rate_limit_wait(e):
+	if e.headers.get('Retry-After', '').isdigit():
+		return int(e.headers['Retry-After'])
+	# Gemini's free tier gives the wait only in the message, e.g. "Please retry in 40s"
+	m = re.search(rb'retry in (\d+)s', e.read())
+	return int(m.group(1)) if m else None
+
+
 def call_upstream(url, headers, body, retry_codes, retries=6):
 	data = json.dumps(body).encode()
 	for attempt in range(retries):
 		req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'} | headers)
+		wait = 2 ** attempt
 		try:
 			with urllib.request.urlopen(req, timeout=60) as r:
 				return json.load(r)
 		except urllib.error.HTTPError as e:
 			if e.code not in retry_codes or attempt == retries - 1:
 				raise
-			print(f"RETRY {e.code} attempt {attempt + 1}", file=sys.stderr, flush=True)
+			if e.code == 429:
+				wait = max(wait, rate_limit_wait(e) or 0)
+			print(f"RETRY {e.code} attempt {attempt + 1}, waiting {wait}s", file=sys.stderr, flush=True)
 		# Dropped or stalled upstream connections surface as these, not as HTTPError
 		except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
 			if attempt == retries - 1:
 				raise
 			print(f"RETRY {type(e).__name__} attempt {attempt + 1}", file=sys.stderr, flush=True)
-		time.sleep(2 ** attempt)
+		time.sleep(wait)
 
 
 class Handler(BaseHTTPRequestHandler):

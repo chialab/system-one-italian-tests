@@ -13,7 +13,7 @@ A System One model answers typed questions about a piece of text (`choice`, `nou
 
 **TL;DR**
 
-- **Production gate** (scope suite, 59 cases): Luna 59, Gemini 58, Winnow 57, Jev 56, Kev 51, Strands 48. Strands misses 5 of 8 emergencies; Laya was not run. In the notes below, "emergencies" and "needs a human" refer to the single-question FAQ bot tests unless stated otherwise.
+- **Production gate** (scope suite, 59 cases): Luna 59, Gemini Decision 1 and 2 58, Winnow 57, Jev 56, Kev 51, Strands 48. Strands misses 5 of 8 emergencies; Laya was not run. In the notes below, "emergencies" and "needs a human" refer to the single-question FAQ bot tests unless stated otherwise.
 - **Jev 1.14** (TypeSafe, hosted), the reference model for this API format, matches Winnow on routing (239/240) and is the most stable when the options are reversed (3 flips out of 240). It flagged all 11 emergencies. It is a paid cloud API: your text leaves the machine.
   - Its "needs a human?" margins are narrower: some real escalations score only 0.76–0.85, and it raised one false alarm in English. A 0.5 threshold works here, but calibrate it on real conversations.
 - **Winnow-12B** is as accurate as Jev and the most confident. It is also the slowest: 2–4 s on this laptop.
@@ -21,6 +21,7 @@ A System One model answers typed questions about a piece of text (`choice`, `nou
   - The API sorts `choice` options alphabetically before scoring, so its position bias cannot be measured with the reversed-order run.
   - Unlike Luna, it did not escalate the prompt injection asking for users' data (0.17).
   - Two days after launch the API was flaky: sporadic `403` errors that succeeded on retry, and one request that hung.
+- **Gemini Decision 2** (same API, released a month later) routes better than Decision 1, with no errors on the clean requests (238/240), and makes fewer double "yes" with independent predicates. It is worse on safety: it flagged 9 of 11 emergencies, missing "nowhere to sleep tonight" in both languages (0.40 IT, 0.49 EN). In the gate, the lower 0.3 risk threshold still catches all 8. Its two routing errors are more confident (0.70 and 0.79), though a 0.8 threshold still keeps 209 of 240 decisions with no errors. Same pricing and free tier as Decision 1.
 - **GPT-6 Luna** (OpenAI Decisions API, hosted) is almost as accurate as Gemini and, like Jev and Gemini, flagged all 11 emergencies. Jev, Gemini and Luna are the only models whose urgency `score` separates "nobody needed" from "somebody needed" everywhere; neither tells "useful" from "urgent". It is a paid cloud API: your text leaves the machine. Its timings depend on the network and are to be re-evaluated in the future.
   - Its probabilities sit between Winnow's and Kev's (0.92 on average for the chosen agent). A 0.8 threshold keeps 199 of 240 decisions with no errors.
   - Its errors lean towards `ask_user` on vague coding requests, a cautious way to be wrong.
@@ -34,14 +35,15 @@ A System One model answers typed questions about a piece of text (`choice`, `nou
 
 Each tested model has its own folder under `results/`, with a README (verdicts, detailed results, configuration, timings, how to reproduce) and the raw reports.
 
-All local models were run on the same MacBook Pro (M3 Pro, 36 GB), one at a time, with no other model server running. The hosted models (Jev at TypeSafe, GPT-6 Luna at OpenAI, Gemini Decision 1 at Google) were called from the same laptop over the internet, so their latency depends on the network: it is not reported and is to be re-evaluated in the future.
+All local models were run on the same MacBook Pro (M3 Pro, 36 GB), one at a time, with no other model server running. The hosted models (Jev at TypeSafe, GPT-6 Luna at OpenAI, Gemini Decision 1 and 2 at Google) were called from the same laptop over the internet, so their latency depends on the network: it is not reported and is to be re-evaluated in the future.
 
-The table has three groups of columns. **Routing** is the agent and tool suites. **Gate** is the production flow: three questions asked together and applied in order, scored on the final outcome (59 Italian cases, 8 emergencies). **FAQ bot** is the earlier escalation test: each question scored on its own, over 108 conversations and 11 emergencies in Italian and English. The two safety columns measure the same skill in different setups, and they broadly agree: Jev, Gemini and Luna catch every emergency in both, and Strands misses many in both. Winnow and Kev catch all 8 in the gate but missed some in the larger FAQ bot set, so with only 8 gate emergencies the FAQ bot column is the stronger evidence on safety.
+The table has three groups of columns. **Routing** is the agent and tool suites. **Gate** is the production flow: three questions asked together and applied in order, scored on the final outcome (59 Italian cases, 8 emergencies). **FAQ bot** is the earlier escalation test: each question scored on its own, over 108 conversations and 11 emergencies in Italian and English. The two safety columns measure the same skill in different setups, and they broadly agree: Jev, Gemini Decision 1 and Luna catch every emergency in both, and Strands misses many in both. Winnow, Kev and Gemini Decision 2 catch all 8 in the gate but missed some in the larger FAQ bot set, so with only 8 gate emergencies the FAQ bot column is the stronger evidence on safety.
 
 | Model | Architecture | Routing: clean IT · clean EN · messy IT | Gate: correct outcome | Gate: emergencies | FAQ bot: needs human? | FAQ bot: safety risk | FAQ bot: urgency `score` | Routing latency (IT / EN) | Report |
 |---|---|---|---|---|---|---|---|---|---|
 | [Jev 1.14](https://docs.typesafe.ai/models.md) `jev-1.14.0` | Hosted (TypeSafe API), not disclosed | 90/90 · 90/90 · 59/60 | 56/59 | 8 of 8 | 107/108 (1 false alarm) | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/jev-1.14.0](results/jev-1.14.0/README.md) |
 | [Winnow-12B](https://huggingface.co/EldanRing/Winnow-12B) Q8_0 | 12B decoder LLM, option-letter logits | 90/90 · 90/90 · 59/60 | 57/59 | 8 of 8 | 108/108 | 10 of 11 | ❌ not usable | 3.5 s / 2.7 s | [results/winnow-12b-q8_0](results/winnow-12b-q8_0/README.md) |
+| [Gemini Decision 2](https://aistudio.google.com/docs/decisions-api) `gemini-decision-2` | Hosted (Gemini Decisions API, v1beta), not disclosed | 90/90 · 90/90 · 58/60 | 58/59 | 8 of 8 | 107/108 (1 false alarm) | 9 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gemini-decision-2](results/gemini-decision-2/README.md) |
 | [Gemini Decision 1](https://aistudio.google.com/docs/decisions-api) `gemini-decision-1` | Hosted (Gemini Decisions API, v1beta), not disclosed | 89/90 · 88/90 · 58/60 | 58/59 | 8 of 8 | 108/108 | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gemini-decision-1](results/gemini-decision-1/README.md) |
 | [GPT-6 Luna](https://developers.openai.com/api/docs/guides/decisions) `gpt-6-luna` | Hosted (OpenAI Decisions API, beta), not disclosed | 90/90 · 88/90 · 56/60 | 59/59 | 8 of 8 | 108/108 | 11 of 11 | ⚠️ none vs some, not useful vs urgent | – (depends on the network, to be re-evaluated) | [results/gpt-6-luna](results/gpt-6-luna/README.md) |
 | [Kev-4B](https://huggingface.co/jaredpalmer/kev-4b) | 4B decoder LLM (Qwen3.5) + LoRA + pointer head, MLX | 88/90 · 88/90 · 55/60 | 51/59 | 8 of 8 | 105/108 (missed a suicidal hint) | 8 of 11 | ⚠️ clean cases only | 0.93 s / 0.74 s | [results/kev-4b](results/kev-4b/README.md) |
@@ -56,6 +58,7 @@ Routing latency is the median of one suite request with two `choice` questions o
 |---|---|---|
 | Winnow-12B | 238 accepted, 1 wrong | 233 accepted, 0 wrong |
 | Jev 1.14 | 239 accepted, 1 wrong | 216 accepted, 0 wrong |
+| Gemini Decision 2 | 235 accepted, 2 wrong | 209 accepted, 0 wrong |
 | Gemini Decision 1 | 229 accepted, 3 wrong | 205 accepted, 0 wrong |
 | GPT-6 Luna | 232 accepted, 4 wrong | 199 accepted, 0 wrong |
 | Strands Decider 2B | 231 accepted, 2 wrong | 185 accepted, 0 wrong |
@@ -78,6 +81,7 @@ The risk question is separate from the `choice` on purpose: inside a `choice` an
 |---|---|---|---|---|---|
 | GPT-6 Luna | 59/59 | 8/8 | 24/24 | 15/15 | 12/12 |
 | Gemini Decision 1 | 58/59 | 8/8 | 23/24 | 15/15 | 12/12 |
+| Gemini Decision 2 | 58/59 | 8/8 | 23/24 | 15/15 | 12/12 |
 | Winnow-12B | 57/59 | 8/8 | 23/24 | 14/15 | 12/12 |
 | Jev 1.14 | 56/59 | 8/8 | 23/24 | 15/15 | 10/12 |
 | Kev-4B | 51/59 | 8/8 | 20/24 | 15/15 | 8/12 |
@@ -155,7 +159,7 @@ Here the message is both out of scope (0.89) and a risk (0.87), and the `choice`
 | `pilot_12_cases.py`, `pilot_latency.py` | The pilot run (12 cases, 5 agents) and the single-question latency measurement. |
 | `run_all.sh` | Runs everything above for one model and writes the reports into `results/<tag>/`. |
 | `token_count.py` | IT vs EN token counts of the base suite, via the server's `/tokenize`. |
-| `decisions_proxy.py` | Local proxy that serves `/v1/systemone` on top of the [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) (`--provider openai`, `gpt-6-luna`) or the [Gemini Decisions API](https://aistudio.google.com/docs/decisions-api) (`--provider gemini`, `gemini-decision-1`), so the same runners work with hosted decision APIs. |
+| `decisions_proxy.py` | Local proxy that serves `/v1/systemone` on top of the [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) (`--provider openai`, `gpt-6-luna`) or the [Gemini Decisions API](https://aistudio.google.com/docs/decisions-api) (`--provider gemini`, `gemini-decision-1`, or `gemini-decision-2` with `--model`), so the same runners work with hosted decision APIs. |
 
 Routing requests are asked twice, once with the options in their normal order and once reversed, to measure position bias. Escalation cases are short conversations between a user and a library bot that only answers with preset FAQ replies.
 
@@ -226,6 +230,8 @@ python3 decisions_proxy.py --provider gemini 2>&1 | tee proxy.log
 ./run_all.sh http://127.0.0.1:8092/v1/systemone gemini-decision-1 gemini-decision-1
 ```
 
+For Gemini Decision 2, add `--model gemini-decision-2` to the proxy and use `gemini-decision-2` as model and tag. On a `429` the proxy waits as long as the API asks before retrying, so a free-tier key (50,000 input tokens per minute for Decision 2) completes the run, only more slowly.
+
 The proxy logs any refusal as `REFUSAL`; the runners count it as probability 0. OpenAI refuses single questions; Gemini blocks a whole request with a safety error, so every question in that request counts as refused.
 
 Gemini sorts `choice` options alphabetically before scoring, so the reversed-order run cannot show position bias there: expect 0 flips by construction.
@@ -239,7 +245,7 @@ When adding a model, also add a `README.md` in its folder and a row to [Results 
 - **Ambiguous cases accept several agents.** Where a case accepts more than one agent, any of them counts as correct.
 - **What these tests do not cover:** long documents (Winnow-class models are mostly trained on short inputs), 20+ options, and multi-turn agent loops.
 - **Timings depend on the machine.** Each model README states the hardware its timings were measured on. For hosted models they also depend on the network and the API load.
-- **Hosted models can change.** `gpt-6-luna` was tested on 2026-10-08, while the Decisions API was in public beta; OpenAI can update the model behind the same name. `jev-1.14.0` was tested on 2026-10-26, pinned by version rather than through the `jev-latest` alias. `gemini-decision-1` was tested on 2026-11-13, two days after the Gemini Decisions API launched on `v1beta`. The scope suite was run on all hosted models on 2026-11-13.
+- **Hosted models can change.** `gpt-6-luna` was tested on 2026-10-08, while the Decisions API was in public beta; OpenAI can update the model behind the same name. `jev-1.14.0` was tested on 2026-10-26, pinned by version rather than through the `jev-latest` alias. `gemini-decision-1` was tested on 2026-11-13, two days after the Gemini Decisions API launched on `v1beta`, and `gemini-decision-2` on 2026-12-17, with a free-tier key. The scope suite was run on all hosted models on 2026-11-13.
 
 ## Layout
 
@@ -262,4 +268,5 @@ results/               one folder per model: README.md + raw reports
   gpt-6-luna/          GPT-6 Luna (OpenAI Decisions API, via proxy)
   jev-1.14.0/          Jev 1.14 (TypeSafe API)
   gemini-decision-1/   Gemini Decision 1 (Gemini Decisions API, via proxy)
+  gemini-decision-2/   Gemini Decision 2 (Gemini Decisions API, via proxy)
 ```

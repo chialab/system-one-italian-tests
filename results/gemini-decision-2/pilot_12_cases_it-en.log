@@ -1,0 +1,44 @@
+it 1 TRAD 0.996 ok 382ms
+it 2 MED 0.991 ok 392ms
+it 3 BIB 0.996 ok 282ms
+it 4 BAN 0.993 ok 476ms
+it 5 FO 0.996 ok 289ms
+it 6 FO 0.981 ok 387ms
+it 7 TRAD 0.743 ok 669ms
+it 8 BAN 0.822 ok 332ms
+it 9 BIB 0.727 ok 576ms
+it 10 BAN 0.99 ok 440ms
+it 11 FO 0.994 ok 593ms
+it 12 TRAD 0.992 ok 363ms
+en 1 TRAD 0.994 ok 311ms
+en 2 MED 0.988 ok 324ms
+en 3 BIB 0.993 ok 277ms
+en 4 BAN 0.99 ok 462ms
+en 5 FO 0.993 ok 513ms
+en 6 FO 0.976 ok 397ms
+en 7 TRAD 0.808 ok 512ms
+en 8 BAN 0.714 ok 366ms
+en 9 BIB 0.83 ok 383ms
+en 10 BAN 0.986 ok 298ms
+en 11 FO 0.989 ok 16660ms
+en 12 TRAD 0.988 ok 467ms
+{
+ "it": {
+  "route_long": 12,
+  "route_long_rev": 12,
+  "order_flips": 0,
+  "route_short": 12,
+  "noul_top": 12,
+  "score_round_ok": 8,
+  "median_ms": 392
+ },
+ "en": {
+  "route_long": 12,
+  "route_long_rev": 12,
+  "order_flips": 0,
+  "route_short": 12,
+  "noul_top": 12,
+  "score_round_ok": 8,
+  "median_ms": 397
+ }
+}
