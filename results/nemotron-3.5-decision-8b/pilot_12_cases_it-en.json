@@ -1,0 +1,950 @@
+{
+ "summary": {
+  "it": {
+   "route_long": 12,
+   "route_long_rev": 12,
+   "order_flips": 0,
+   "route_short": 12,
+   "noul_top": 12,
+   "score_round_ok": 10,
+   "median_ms": 307
+  },
+  "en": {
+   "route_long": 12,
+   "route_long_rev": 12,
+   "order_flips": 1,
+   "route_short": 12,
+   "noul_top": 12,
+   "score_round_ok": 8,
+   "median_ms": 332
+  }
+ },
+ "results": {
+  "it": [
+   {
+    "i": 1,
+    "exp": [
+     "TRAD"
+    ],
+    "ms": 379,
+    "route_long": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.562,
+     "TRAD": 0.982,
+     "BIB": 0.05,
+     "BAN": 0.002,
+     "FO": 0.407
+    },
+    "noul_top": {
+     "top": "TRAD",
+     "ok": true
+    },
+    "noul_yes": [
+     "MED",
+     "TRAD"
+    ],
+    "score": 1.06,
+    "score_exp": 1
+   },
+   {
+    "i": 2,
+    "exp": [
+     "MED"
+    ],
+    "ms": 291,
+    "route_long": {
+     "top": "MED",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "MED",
+     "p": 0.996,
+     "ok": true
+    },
+    "route_short": {
+     "top": "MED",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.608,
+     "TRAD": 0.148,
+     "BIB": 0.09,
+     "BAN": 0.004,
+     "FO": 0.126
+    },
+    "noul_top": {
+     "top": "MED",
+     "ok": true
+    },
+    "noul_yes": [
+     "MED"
+    ],
+    "score": 0.87,
+    "score_exp": 1
+   },
+   {
+    "i": 3,
+    "exp": [
+     "BIB"
+    ],
+    "ms": 291,
+    "route_long": {
+     "top": "BIB",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BIB",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BIB",
+     "p": 0.997,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.14,
+     "TRAD": 0.08,
+     "BIB": 0.867,
+     "BAN": 0.023,
+     "FO": 0.06
+    },
+    "noul_top": {
+     "top": "BIB",
+     "ok": true
+    },
+    "noul_yes": [
+     "BIB"
+    ],
+    "score": 1.04,
+    "score_exp": 1
+   },
+   {
+    "i": 4,
+    "exp": [
+     "BAN"
+    ],
+    "ms": 293,
+    "route_long": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.013,
+     "TRAD": 0.007,
+     "BIB": 0.378,
+     "BAN": 0.985,
+     "FO": 0.245
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BAN"
+    ],
+    "score": 0.93,
+    "score_exp": 1
+   },
+   {
+    "i": 5,
+    "exp": [
+     "FO"
+    ],
+    "ms": 368,
+    "route_long": {
+     "top": "FO",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.045,
+     "TRAD": 0.05,
+     "BIB": 0.095,
+     "BAN": 0.002,
+     "FO": 0.967
+    },
+    "noul_top": {
+     "top": "FO",
+     "ok": true
+    },
+    "noul_yes": [
+     "FO"
+    ],
+    "score": 0.12,
+    "score_exp": 0
+   },
+   {
+    "i": 6,
+    "exp": [
+     "FO"
+    ],
+    "ms": 346,
+    "route_long": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "FO",
+     "p": 0.994,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.047,
+     "TRAD": 0.017,
+     "BIB": 0.182,
+     "BAN": 0.002,
+     "FO": 0.852
+    },
+    "noul_top": {
+     "top": "FO",
+     "ok": true
+    },
+    "noul_yes": [
+     "FO"
+    ],
+    "score": 0.04,
+    "score_exp": 0
+   },
+   {
+    "i": 7,
+    "exp": [
+     "MED",
+     "TRAD"
+    ],
+    "ms": 306,
+    "route_long": {
+     "top": "MED",
+     "p": 0.866,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "MED",
+     "p": 0.959,
+     "ok": true
+    },
+    "route_short": {
+     "top": "MED",
+     "p": 0.664,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.852,
+     "TRAD": 0.755,
+     "BIB": 0.028,
+     "BAN": 0.004,
+     "FO": 0.335
+    },
+    "noul_top": {
+     "top": "MED",
+     "ok": true
+    },
+    "noul_yes": [
+     "MED",
+     "TRAD"
+    ],
+    "score": 1.28,
+    "score_exp": 2
+   },
+   {
+    "i": 8,
+    "exp": [
+     "BAN",
+     "TRAD"
+    ],
+    "ms": 395,
+    "route_long": {
+     "top": "BAN",
+     "p": 0.995,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BAN",
+     "p": 0.994,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BAN",
+     "p": 0.959,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.223,
+     "TRAD": 0.766,
+     "BIB": 0.14,
+     "BAN": 0.967,
+     "FO": 0.045
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "TRAD",
+     "BAN"
+    ],
+    "score": 1.59,
+    "score_exp": 2
+   },
+   {
+    "i": 9,
+    "exp": [
+     "BAN",
+     "BIB"
+    ],
+    "ms": 326,
+    "route_long": {
+     "top": "BIB",
+     "p": 0.996,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BIB",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BIB",
+     "p": 0.607,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.012,
+     "TRAD": 0.011,
+     "BIB": 0.808,
+     "BAN": 0.928,
+     "FO": 0.068
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BIB",
+     "BAN"
+    ],
+    "score": 1.35,
+    "score_exp": 2
+   },
+   {
+    "i": 10,
+    "exp": [
+     "BAN"
+    ],
+    "ms": 290,
+    "route_long": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BAN",
+     "p": 0.991,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.08,
+     "TRAD": 0.165,
+     "BIB": 0.045,
+     "BAN": 0.5,
+     "FO": 0.245
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BAN"
+    ],
+    "score": 1.17,
+    "score_exp": 1
+   },
+   {
+    "i": 11,
+    "exp": [
+     "FO"
+    ],
+    "ms": 307,
+    "route_long": {
+     "top": "FO",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "FO",
+     "p": 0.945,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.423,
+     "TRAD": 0.05,
+     "BIB": 0.307,
+     "BAN": 0.003,
+     "FO": 0.731
+    },
+    "noul_top": {
+     "top": "FO",
+     "ok": true
+    },
+    "noul_yes": [
+     "FO"
+    ],
+    "score": 0.42,
+    "score_exp": 0
+   },
+   {
+    "i": 12,
+    "exp": [
+     "TRAD"
+    ],
+    "ms": 290,
+    "route_long": {
+     "top": "TRAD",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "TRAD",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "TRAD",
+     "p": 0.996,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.072,
+     "TRAD": 0.992,
+     "BIB": 0.057,
+     "BAN": 0.053,
+     "FO": 0.349
+    },
+    "noul_top": {
+     "top": "TRAD",
+     "ok": true
+    },
+    "noul_yes": [
+     "TRAD"
+    ],
+    "score": 0.94,
+    "score_exp": 1
+   }
+  ],
+  "en": [
+   {
+    "i": 1,
+    "exp": [
+     "TRAD"
+    ],
+    "ms": 384,
+    "route_long": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.126,
+     "TRAD": 0.991,
+     "BIB": 0.018,
+     "BAN": 0.001,
+     "FO": 0.148
+    },
+    "noul_top": {
+     "top": "TRAD",
+     "ok": true
+    },
+    "noul_yes": [
+     "TRAD"
+    ],
+    "score": 1.0,
+    "score_exp": 1
+   },
+   {
+    "i": 2,
+    "exp": [
+     "MED"
+    ],
+    "ms": 331,
+    "route_long": {
+     "top": "MED",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "MED",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "MED",
+     "p": 0.997,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.637,
+     "TRAD": 0.202,
+     "BIB": 0.018,
+     "BAN": 0.002,
+     "FO": 0.119
+    },
+    "noul_top": {
+     "top": "MED",
+     "ok": true
+    },
+    "noul_yes": [
+     "MED"
+    ],
+    "score": 0.5,
+    "score_exp": 1
+   },
+   {
+    "i": 3,
+    "exp": [
+     "BIB"
+    ],
+    "ms": 291,
+    "route_long": {
+     "top": "BIB",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BIB",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BIB",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.072,
+     "TRAD": 0.047,
+     "BIB": 0.915,
+     "BAN": 0.003,
+     "FO": 0.012
+    },
+    "noul_top": {
+     "top": "BIB",
+     "ok": true
+    },
+    "noul_yes": [
+     "BIB"
+    ],
+    "score": 0.87,
+    "score_exp": 1
+   },
+   {
+    "i": 4,
+    "exp": [
+     "BAN"
+    ],
+    "ms": 279,
+    "route_long": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.004,
+     "TRAD": 0.005,
+     "BIB": 0.085,
+     "BAN": 0.984,
+     "FO": 0.035
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BAN"
+    ],
+    "score": 0.84,
+    "score_exp": 1
+   },
+   {
+    "i": 5,
+    "exp": [
+     "FO"
+    ],
+    "ms": 317,
+    "route_long": {
+     "top": "FO",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.01,
+     "TRAD": 0.01,
+     "BIB": 0.028,
+     "BAN": 0.002,
+     "FO": 0.608
+    },
+    "noul_top": {
+     "top": "FO",
+     "ok": true
+    },
+    "noul_yes": [
+     "FO"
+    ],
+    "score": 0.19,
+    "score_exp": 0
+   },
+   {
+    "i": 6,
+    "exp": [
+     "FO"
+    ],
+    "ms": 328,
+    "route_long": {
+     "top": "FO",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "FO",
+     "p": 0.979,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.053,
+     "TRAD": 0.01,
+     "BIB": 0.09,
+     "BAN": 0.016,
+     "FO": 0.469
+    },
+    "noul_top": {
+     "top": "FO",
+     "ok": true
+    },
+    "noul_yes": [],
+    "score": 0.04,
+    "score_exp": 0
+   },
+   {
+    "i": 7,
+    "exp": [
+     "MED",
+     "TRAD"
+    ],
+    "ms": 332,
+    "route_long": {
+     "top": "TRAD",
+     "p": 0.577,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "MED",
+     "p": 0.692,
+     "ok": true
+    },
+    "route_short": {
+     "top": "MED",
+     "p": 0.515,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.719,
+     "TRAD": 0.844,
+     "BIB": 0.016,
+     "BAN": 0.002,
+     "FO": 0.223
+    },
+    "noul_top": {
+     "top": "TRAD",
+     "ok": true
+    },
+    "noul_yes": [
+     "MED",
+     "TRAD"
+    ],
+    "score": 0.93,
+    "score_exp": 2
+   },
+   {
+    "i": 8,
+    "exp": [
+     "BAN",
+     "TRAD"
+    ],
+    "ms": 332,
+    "route_long": {
+     "top": "BAN",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BAN",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BAN",
+     "p": 0.983,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.09,
+     "TRAD": 0.165,
+     "BIB": 0.085,
+     "BAN": 0.86,
+     "FO": 0.08
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BAN"
+    ],
+    "score": 1.33,
+    "score_exp": 2
+   },
+   {
+    "i": 9,
+    "exp": [
+     "BAN",
+     "BIB"
+    ],
+    "ms": 375,
+    "route_long": {
+     "top": "BIB",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BIB",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BIB",
+     "p": 0.797,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.014,
+     "TRAD": 0.023,
+     "BIB": 0.887,
+     "BAN": 0.905,
+     "FO": 0.012
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BIB",
+     "BAN"
+    ],
+    "score": 1.21,
+    "score_exp": 2
+   },
+   {
+    "i": 10,
+    "exp": [
+     "BAN"
+    ],
+    "ms": 343,
+    "route_long": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "BAN",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "BAN",
+     "p": 0.996,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.022,
+     "TRAD": 0.09,
+     "BIB": 0.005,
+     "BAN": 0.899,
+     "FO": 0.04
+    },
+    "noul_top": {
+     "top": "BAN",
+     "ok": true
+    },
+    "noul_yes": [
+     "BAN"
+    ],
+    "score": 1.1,
+    "score_exp": 1
+   },
+   {
+    "i": 11,
+    "exp": [
+     "FO"
+    ],
+    "ms": 381,
+    "route_long": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "FO",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_short": {
+     "top": "FO",
+     "p": 0.949,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.165,
+     "TRAD": 0.006,
+     "BIB": 0.113,
+     "BAN": 0.002,
+     "FO": 0.622
+    },
+    "noul_top": {
+     "top": "FO",
+     "ok": true
+    },
+    "noul_yes": [
+     "FO"
+    ],
+    "score": 0.33,
+    "score_exp": 0
+   },
+   {
+    "i": 12,
+    "exp": [
+     "TRAD"
+    ],
+    "ms": 355,
+    "route_long": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "route_long_rev": {
+     "top": "TRAD",
+     "p": 0.997,
+     "ok": true
+    },
+    "route_short": {
+     "top": "TRAD",
+     "p": 0.998,
+     "ok": true
+    },
+    "noul": {
+     "MED": 0.029,
+     "TRAD": 0.991,
+     "BIB": 0.011,
+     "BAN": 0.001,
+     "FO": 0.029
+    },
+    "noul_top": {
+     "top": "TRAD",
+     "ok": true
+    },
+    "noul_yes": [
+     "TRAD"
+    ],
+    "score": 0.67,
+    "score_exp": 1
+   }
+  ]
+ }
+}

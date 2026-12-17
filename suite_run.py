@@ -3,19 +3,25 @@ import importlib
 import json
 import os
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
-# Hosted servers such as api.typesafe.ai need a bearer token; local servers ignore it
-HEADERS = {'Content-Type': 'application/json'} | ({'Authorization': f"Bearer {os.environ['TYPESAFE_API_KEY']}"} if os.environ.get('TYPESAFE_API_KEY') else {})
+# Each hosted server gets only its own key, so one provider's key never reaches another
+API_KEYS = {'api.typesafe.ai': 'TYPESAFE_API_KEY', 'integrate.api.nvidia.com': 'NVIDIA_API_KEY'}
 LABELS = {
 	'it': {'request': "Richiesta", 'context': "Contesto", 'conversation': "Conversazione", 'user': "Utente", 'bot': "Bot"},
 	'en': {'request': "Request", 'context': "Context", 'conversation': "Conversation", 'user': "User", 'bot': "Bot"}
 }
 
 
+def headers(url):
+	key = os.environ.get(API_KEYS.get(urllib.parse.urlparse(url).hostname, ''))
+	return {'Content-Type': 'application/json'} | ({'Authorization': f"Bearer {key}"} if key else {})
+
+
 def post(url, body):
-	req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=HEADERS)
+	req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers(url))
 	t0 = time.perf_counter()
 	with urllib.request.urlopen(req, timeout=600) as r:
 		out = json.load(r)
